@@ -5,7 +5,7 @@
    header), a starry plum night. The next stop is a ticket you tear off when you arrive. Everything stays
    high-contrast for sunlight: text at least 4.5:1, control edges at least 3:1. */
 :root{
-  --bg:#EFEAD6; --surface:#FFFDF4; --surface-2:#E6DFC4; --ink:#2D2A1E; --muted:#5C5640; --line:#8C8466;
+  --bg:#EFEAD6; --surface:#FFFDF4; --surface-2:#E6DFC4; --done-bg:#F6F2E4; --ink:#2D2A1E; --muted:#5C5640; --line:#8C8466;
   --route:#B23A0C; --route-ink:#FFFFFF; --route-soft:#F6DFCC; --fit:#4E5B2E;
   --ride:#A8361A; --show:#6B3FA0; --food:#3F6B1F; --resort:#7A5000; --place:#514B36; --shop:#0E6578; --done:#6E6852; --warn:#A8361A;
   --band:#4E5B2E; --band-ink:#FFFFFF; --band-soft:#E3DCB4; --stub:#F6C342; --stub-ink:#2D2A1E; --tip:#8A3B12;
@@ -17,7 +17,7 @@
   color-scheme:light;
 }
 :root[data-look="night"]{
-  --bg:#170F30; --surface:#2A1F57; --surface-2:#33276A; --ink:#F4EEFF; --muted:#C2B6EC; --line:#7A6BBE;
+  --bg:#170F30; --surface:#2A1F57; --surface-2:#33276A; --done-bg:#211946; --ink:#F4EEFF; --muted:#C2B6EC; --line:#7A6BBE;
   --route:#FF9B7A; --route-ink:#1E1236; --route-soft:#3B2A5E; --fit:#A9D4FF;
   --ride:#FF9F7D; --show:#CDA6FF; --food:#7FE0B5; --resort:#F0C56A; --place:#C9BDF0; --shop:#7FD6E8; --done:#A397CC; --warn:#FFB4A0;
   --band:#241A4A; --band-ink:#F4EEFF; --band-soft:#C9BDF0; --stub:#FFC857; --stub-ink:#1E1236; --tip:#FFC857;
@@ -485,6 +485,11 @@ h1{font-family:var(--font-display);font-weight:700}
 .schip.ot{border:2px solid var(--ink);color:var(--ink)}
 .schip.dn{border:2px solid var(--done);color:var(--done);transform:rotate(-4deg)}
 .schip.dw{border:2px solid var(--warn);color:var(--warn)}
+/* Done stops and filter chips keep a fill of their own, so the page's grid never shows through them. */
+.stop.is-done{background:var(--done-bg);border-style:dashed}
+.schip.dn{background:var(--surface)}
+.type{background:var(--surface)}
+.type[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .ssum{font-family:var(--font-hand);font-size:.95rem !important}
 </style>
 
