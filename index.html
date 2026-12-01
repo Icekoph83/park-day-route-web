@@ -446,6 +446,16 @@ h1{font-family:var(--font-display);font-weight:700}
 .dayband .dstats > span + span{border-left:1px solid var(--band-soft)}
 .dayband .dstats small{font-size:.8rem;color:var(--band-soft)}
 .dayband .dstats b{font-size:1rem}
+/* .dayband also carries .dayhead, whose wrap/baseline rules shrank each line to its own width; stretch them so centring works. */
+.dayband{flex-wrap:nowrap;align-items:stretch}
+/* Desktop: the band is a wide header, so it reads left to right instead of centred. */
+@media (min-width:900px){
+  .dayband{padding:14px 20px 16px}
+  .dayband .dpark,.dayband .dline{text-align:left}
+  .dayband .dstats{grid-template-columns:repeat(3,auto);justify-content:start;text-align:left}
+  .dayband .dstats > span{padding:0 18px}
+  .dayband .dstats > span:first-child{padding-left:0}
+}
 /* The next stop is a ticket: details on the left, a stub to tear off on the right. */
 .next{position:relative;background:var(--surface);color:var(--ink);border:2px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:14px 112px 16px 16px}
 .next .eyebrow{color:var(--route);font-family:var(--font-display);letter-spacing:.04em}
