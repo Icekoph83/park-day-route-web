@@ -1,28 +1,27 @@
 <!doctype html><html lang="en"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1f4fb8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Park Day"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><style>:root{color-scheme:light}body{margin:0;font:14px system-ui}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Park Day Route</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Work+Sans:wght@400;600;700&family=Kalam:wght@400;700&display=swap">
 <style>
-/* Layout: one column on a phone with two tabs (route, add stops); both panes side by side from 900px.
-   The blue "next stop" card is the one loud element; everything else stays quiet and high-contrast for sunlight. */
+/* Look: a trip journal. By day, grid paper with an olive band and a coral accent; after sunset (or when chosen in the
+   header), a starry plum night. The next stop is a ticket you tear off when you arrive. Everything stays
+   high-contrast for sunlight: text at least 4.5:1, control edges at least 3:1. */
 :root{
-  --bg:#EDF2EE; --surface:#FFFFFF; --surface-2:#E1E9E3; --ink:#14261F; --muted:#526359; --line:#C7D3CB;
-  --route:#2443D6; --route-ink:#FFFFFF; --route-soft:#DCE2FB; --fit:#1F4FB8;
-  --ride:#A8361A; --show:#6F2DA8; --food:#0B6B48; --resort:#855400; --place:#3D4F47; --shop:#0E6578; --done:#8A9C93; --warn:#A8361A;
-  --font-display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
-  --font-body:"Atkinson Hyperlegible","Segoe UI",system-ui,-apple-system,sans-serif;
-  --r:14px;
+  --bg:#EFEAD6; --surface:#FFFDF4; --surface-2:#E6DFC4; --ink:#2D2A1E; --muted:#5C5640; --line:#8C8466;
+  --route:#B23A0C; --route-ink:#FFFFFF; --route-soft:#F6DFCC; --fit:#4E5B2E;
+  --ride:#A8361A; --show:#6B3FA0; --food:#3F6B1F; --resort:#7A5000; --place:#514B36; --shop:#0E6578; --done:#6E6852; --warn:#A8361A;
+  --band:#4E5B2E; --band-ink:#FFFFFF; --band-soft:#E3DCB4; --stub:#F6C342; --stub-ink:#2D2A1E; --tip:#8A3B12;
+  --wait:#4E5B2E; --wait-long:#8A3B12; --wait-ink:#FFFFFF; --grid:#DDD5B8;
+  --font-display:"Zilla Slab",Rockwell,"Roboto Slab",Georgia,serif;
+  --font-body:"Work Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --font-hand:"Kalam","Segoe Print","Bradley Hand",cursive;
+  --r:12px;
+  color-scheme:light;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0E1714; --surface:#17231F; --surface-2:#22322C; --ink:#E6EFEA; --muted:#9FB2A9; --line:#30423B;
-    --route:#93A8FF; --route-ink:#0A1233; --route-soft:#1E2A55; --fit:#A9D4FF;
-    --ride:#FF9F7D; --show:#CDA6FF; --food:#74D9AB; --resort:#F0C56A; --place:#B9C9C1; --shop:#7FD6E8; --done:#62756C; --warn:#FF9F7D;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0E1714; --surface:#17231F; --surface-2:#22322C; --ink:#E6EFEA; --muted:#9FB2A9; --line:#30423B;
-  --route:#93A8FF; --route-ink:#0A1233; --route-soft:#1E2A55; --fit:#A9D4FF;
-  --ride:#FF9F7D; --show:#CDA6FF; --food:#74D9AB; --resort:#F0C56A; --place:#B9C9C1; --shop:#7FD6E8; --done:#62756C; --warn:#FF9F7D;
+:root[data-look="night"]{
+  --bg:#170F30; --surface:#2A1F57; --surface-2:#33276A; --ink:#F4EEFF; --muted:#C2B6EC; --line:#7A6BBE;
+  --route:#FF9B7A; --route-ink:#1E1236; --route-soft:#3B2A5E; --fit:#A9D4FF;
+  --ride:#FF9F7D; --show:#CDA6FF; --food:#7FE0B5; --resort:#F0C56A; --place:#C9BDF0; --shop:#7FD6E8; --done:#A397CC; --warn:#FFB4A0;
+  --band:#241A4A; --band-ink:#F4EEFF; --band-soft:#C9BDF0; --stub:#FFC857; --stub-ink:#1E1236; --tip:#FFC857;
+  --wait:#B9A3F5; --wait-long:#FF8FB1; --wait-ink:#1E1236; --grid:transparent;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -427,6 +426,66 @@ details.stay[open] > .stayhead .staynm::before{content:'− '}
 .is-ro:not(.is-mine) .x-mark{display:none}
 footer.credit{font-size:.8rem;color:var(--muted);border-top:1.5px solid var(--line);padding-top:12px;max-width:75ch}
 @media (prefers-reduced-motion:no-preference){ .btn,.add,.chip,.tab{transition:transform .08s ease} .btn:active,.add:active{transform:scale(.98)} }
+
+/* ---------- trip-journal look ---------- */
+body{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
+:root[data-look="night"] body{background-image:radial-gradient(1.2px 1.2px at 20px 30px,rgba(255,255,255,.55),transparent),radial-gradient(1px 1px at 140px 80px,rgba(255,255,255,.4),transparent),radial-gradient(1.4px 1.4px at 260px 20px,rgba(255,255,255,.5),transparent);background-size:320px 220px}
+h1{font-family:var(--font-display);font-weight:700}
+.tab[aria-selected="true"],.chip[aria-pressed="true"],.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn-plain,.tab,.chip,.field,.stop,.sketch{border-color:var(--line)}
+/* The day band: day of the trip, park, the day's headline (one sentence a line) and three facts. */
+.dayband{background:var(--band);color:var(--band-ink);border-radius:16px;padding:12px 16px 14px;display:flex;flex-direction:column;gap:2px;position:relative;overflow:hidden}
+.dayband .dtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dayband h2{font-family:var(--font-hand);font-weight:400;font-size:1.05rem;letter-spacing:0;color:var(--band-soft);margin:0}
+.dayband .light{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--band-soft);background:transparent;color:var(--band-ink);font-weight:600;font-size:.82rem}
+.dayband .light svg{width:14px;height:14px}
+.dayband .dpark{text-align:center;font-family:var(--font-display);font-weight:600;font-size:.92rem;letter-spacing:.08em;text-transform:uppercase;color:var(--band-soft);margin-top:4px}
+.dayband .dline{text-align:center;font-family:var(--font-display);font-weight:700;font-size:1.65rem;line-height:1.1;white-space:pre-line;margin:2px 0 4px}
+.dayband .dstats{color:var(--band-ink);font-size:.95rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;line-height:1.2;margin-top:6px}
+.dayband .dstats > span{padding:0 6px;display:flex;flex-direction:column}.dayband .dstats > span > span{white-space:nowrap}
+.dayband .dstats > span + span{border-left:1px solid var(--band-soft)}
+.dayband .dstats small{font-size:.8rem;color:var(--band-soft)}
+.dayband .dstats b{font-size:1rem}
+/* The next stop is a ticket: details on the left, a stub to tear off on the right. */
+.next{position:relative;background:var(--surface);color:var(--ink);border:2px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink);padding:14px 112px 16px 16px}
+.next .eyebrow{color:var(--route);font-family:var(--font-display);letter-spacing:.04em}
+.next h2{font-family:var(--font-display);font-weight:700}
+.next .btn-go{background:var(--route);color:var(--route-ink);border-color:var(--route);gap:8px}
+.next .btn-go::before{content:"";width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 20l7-16 7 16-7-4z' fill='none' stroke='black' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 20l7-16 7 16-7-4z' fill='none' stroke='black' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.next .btn-alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.next .links a,.next .compl .btn{color:var(--route)}
+.next .compl .btn{border-color:var(--route)}
+.next .gomodes button{border-color:var(--ink);color:var(--ink)}
+.next .gomodes button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.next .tipline{font-family:var(--font-hand);font-size:1.05rem;line-height:1.3;color:var(--tip);margin:0}
+.next .stub{position:absolute;top:0;right:0;bottom:0;width:96px;border:0;border-left:3px dashed var(--ink);border-radius:0 12px 12px 0;background:var(--stub);color:var(--stub-ink);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;padding:22px 4px 8px;cursor:pointer;transition:transform .45s ease-in,opacity .45s ease-in}
+.next .stub b{font-family:var(--font-display);font-size:2.4rem;line-height:1}
+.next .stub small{font-size:.8rem;font-weight:600}
+.next .stub .say{margin-top:10px;font-family:var(--font-hand);font-weight:700;font-size:1.05rem;line-height:1.1;text-align:center}
+.next .stub .hint{font-size:.72rem}
+.next .stub.torn{transform:translate(70px,28px) rotate(18deg);opacity:0}
+@media (prefers-reduced-motion:reduce){ .next .stub{transition:none} }
+.nextbar{background:var(--route,#B23A0C);color:var(--route-ink,#fff)}
+.nextbar .nbgo{background:var(--route-ink,#fff);color:var(--route,#B23A0C)}
+/* Stops: time down the left, a colour edge for the kind of stop, a status label, a stamp when done. */
+.stop{grid-template-columns:52px minmax(0,1fr);border-left-width:5px;background:var(--surface)}
+.legrow{grid-template-columns:52px minmax(0,1fr)}
+.stop.k-ride{border-left-color:var(--ride)}.stop.k-show{border-left-color:var(--show)}.stop.k-food{border-left-color:var(--food)}.stop.k-shop{border-left-color:var(--shop)}.stop.k-resort{border-left-color:var(--resort)}
+.stop.is-next{border-color:var(--route);border-left-color:var(--route);box-shadow:0 0 0 2px var(--route-soft)}
+.rail{display:flex;flex-direction:column;align-items:center;gap:4px}
+.stime{font-family:var(--font-display);font-weight:700;font-size:1.05rem;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+.stime small{display:block;font-size:.68rem;font-weight:600;color:var(--muted);margin-top:1px}
+.stime.is-set{color:var(--route)}
+.num{width:26px;height:26px;font-size:.82rem;border-width:1.5px}
+.stop.is-done .num{transform:rotate(-8deg);border-style:dashed}
+.schip{flex:none;align-self:flex-start;min-width:64px;text-align:center;font-weight:700;font-size:.76rem;letter-spacing:.02em;padding:5px 8px;border-radius:8px;text-transform:uppercase;white-space:nowrap}
+.schip.w{background:var(--wait);color:var(--wait-ink)}
+.schip.wl{background:var(--wait-long);color:var(--wait-ink)}
+.schip.nx{background:var(--route);color:var(--route-ink)}
+.schip.ot{border:2px solid var(--ink);color:var(--ink)}
+.schip.dn{border:2px solid var(--done);color:var(--done);transform:rotate(-4deg)}
+.schip.dw{border:2px solid var(--warn);color:var(--warn)}
+.ssum{font-family:var(--font-hand);font-size:.95rem !important}
 </style>
 
 <div class="app" id="app" data-pane="day">
@@ -1002,6 +1061,30 @@ function loadLocal(){
   try{ S.wasWriter = localStorage.getItem('pdr.writer')==='1'; }catch(e){}
 }
 function savePrefs(){ try{ localStorage.setItem('pdr.prefs', JSON.stringify(prefs)); }catch(e){} }
+/* Day and night looks follow the sun at Walt Disney World (sunrise and sunset worked out for Lake Buena Vista with the
+   usual almanac formula, good to a minute or two), unless Day or Night is chosen with the button in the day's header. */
+function sunAt(date, rise){
+  var lat = 28.385, lng = -81.564, R = Math.PI/180;
+  var y0 = new Date(date.getFullYear(), 0, 0), N = Math.floor((date - y0)/864e5), lh = lng/15;
+  var tt = N + ((rise ? 6 : 18) - lh)/24, M = 0.9856*tt - 3.289;
+  var L = (M + 1.916*Math.sin(M*R) + 0.020*Math.sin(2*M*R) + 282.634 + 720) % 360;
+  var RA = (Math.atan(0.91764*Math.tan(L*R))/R + 720) % 360;
+  RA = (RA + Math.floor(L/90)*90 - Math.floor(RA/90)*90)/15;
+  var sd = 0.39782*Math.sin(L*R), cd = Math.cos(Math.asin(sd));
+  var ch = (Math.cos(90.833*R) - sd*Math.sin(lat*R))/(cd*Math.cos(lat*R)); if(ch > 1 || ch < -1) return null;
+  var H = (rise ? 360 - Math.acos(ch)/R : Math.acos(ch)/R)/15, T = H + RA - 0.06571*tt - 6.622, UT = ((T - lh) % 24 + 24) % 24;
+  return new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) + UT*3600e3);
+}
+function sunNow(){ var d = new Date(), r = sunAt(d, true), s = sunAt(d, false); return {rise:r, set:s, up:!(r && s) || (d >= r && d < s)}; }
+function lookNow(){ var m = prefs.light || 'auto'; return m==='day' ? 'day' : m==='night' ? 'night' : (sunNow().up ? 'day' : 'night'); }
+function applyLook(){ try{ document.documentElement.setAttribute('data-look', lookNow()); }catch(e){} }
+function hhmm(d){ return d ? d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}) : ''; }
+function lightLabel(){ var m = prefs.light || 'auto', s = sunNow();
+  return m==='day' ? 'Day' : m==='night' ? 'Night' : s.up ? 'Auto · sunset '+hhmm(s.set) : 'Auto · sunrise '+hhmm(s.rise); }
+var SUN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    MOON_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>';
+var lastLook = lookNow(); applyLook();
+setInterval(function(){ var l = lookNow(); if(l===lastLook) return; lastLook = l; applyLook(); try{ renderDay(); }catch(e){} }, 60e3);
 function saveShared(){ try{ localStorage.setItem(tKey('pdr.data'), JSON.stringify(shared)); }catch(e){} }
 function saveLocal(){ if(S.scope==='own'){ try{ localStorage.setItem(tKey('pdr.own'), JSON.stringify(own)); }catch(e){} } else saveShared(); }
 function markWriter(on){ S.wasWriter = on; try{ if(on) localStorage.setItem('pdr.writer','1'); else localStorage.removeItem('pdr.writer'); }catch(e){} }
@@ -3791,6 +3874,21 @@ function viewMode(id){
 }
 function cardOpen(x){ return !!(prefs.cardsOpen || (ui.openStop && ui.openStop[x.id]) || window.__PDR_TEST); }
 // One line for a closed card: when, and the wait or what to watch for.
+// The label at the right of each stop: done, next, its wait, or on time for a stop held to a set time.
+function statusChip(x, isNext, id, clock){
+  if(x.done) return '<span class="schip dn">✓ Done</span>';
+  if(isNext) return '<span class="schip nx">'+(x.ll ? 'Boarding' : 'Next')+'</span>';
+  if(x.t==='H' || x.t==='G') return '';
+  if(id===todayId()){ var L = liveOf(x); if(L && L.recent){
+    if(L.st==='D') return '<span class="schip dw">Down</span>';
+    if(L.st==='C' && x.t==='A') return '<span class="schip dw">Closed</span>';
+    if(L.w!=null) return '<span class="schip '+(L.w > 30 ? 'wl' : 'w')+'">Wait '+L.w+'</span>'; } }
+  if(x.ll) return '<span class="schip ot">LL '+esc(fmtTime(x.time||'').replace(/ [AP]M$/,''))+'</span>';
+  if(x.time && (x.t==='S' || x.t==='R' || x.t==='E')) return '<span class="schip ot">On time</span>';
+  if(x.t==='A'){ var T = clock[x.id] ? clock[x.id].at : null, w = T!=null ? typWait(x, id, T) : null;
+    if(w!=null) return '<span class="schip '+(w > 30 ? 'wl' : 'w')+'">Wait ~'+w+'</span>'; }
+  return '';
+}
 function stopSummary(x, id, clock){
   var out = [];
   if(x.ll && x.time) out.push('Lightning Lane '+fmtTime(x.time)+'–'+fmtTime(llEnd(x)));
@@ -3965,13 +4063,13 @@ function renderDay(){
   for(i=0;i<n;i++){ var L = i>0 ? leg(st[i-1], st[i]) : null; legs.push(L); if(L && L.kind==='walk' && L.min && i>=nextI && nextI>=0) walkLeft += (L.walk!=null ? L.walk : L.min); }
   var park = n > 0 && viewMode(id)==='park';
   document.getElementById('app').classList.toggle('is-park', park);
-  var h = '<div class="dayhead"><h2>'+esc(dayDate(id).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}))+'</h2><p>'+
-    (n ? done+' of '+n+' done'+(walkLeft ? ' · about '+walkLeft+' min of walking left' : '') : 'No stops yet')+'</p></div>';
+  var h = dayBand(id, st, n, done, walkLeft);
   if(n) h += '<div class="viewbar"><div class="seg" role="group" aria-label="View"><button data-act="view" data-v="park" aria-pressed="'+park+'">In the park</button><button data-act="view" data-v="plan" aria-pressed="'+(!park)+'">Planning</button></div>'+
     (park ? '' : '<button class="btn btn-plain btn-small" data-act="cardsall" aria-pressed="'+(!!prefs.cardsOpen)+'">'+(prefs.cardsOpen ? 'Compact cards' : 'Show all details')+'</button>')+'</div>';
   h += linkBanner();
   if(n) h += hereBar(id, st, nextI);
 
+  var orderHtml = '';
   if(n > 1 && !park){
     var note;
     if(ro) note = mine ? 'Your own plan, kept on this device: add stops, skip the trip’s untimed ones, and arrange them your way. Stops with a time from the trip are group times, locked so everyone meets up there.'
@@ -3985,7 +4083,7 @@ function renderDay(){
         else if(mineCost.walk - bestCost.walk >= 3) note += ' The shortest route would save about '+Math.round(mineCost.walk - bestCost.walk)+' min of walking.';
       }
     }
-    h += '<div class="orderbar"><div class="seg" role="group" aria-label="Order of stops">'+
+    orderHtml = '<div class="orderbar"><div class="seg" role="group" aria-label="Order of stops">'+
       '<button data-act="order" data-v="auto" aria-pressed="'+(ro ? !mine : mode==='auto')+'">'+(ro ? 'Trip\'s route' : 'Shortest route')+'</button>'+
       '<button data-act="order" data-v="custom" aria-pressed="'+(ro ? mine : mode==='custom')+'">My order</button></div><p class="note">'+note+'</p></div>';
   }
@@ -3997,23 +4095,37 @@ function renderDay(){
     dropSection(id, st) + waitSection(id, st);   // Lightning Lane drops and Wait less (with its skip-it ideas) stay on in the park
   var aux = (n && st.some(function(s){ return isTheme(s.z) || (isWater(s.z) && live[s.z]); }) ? liveBar(st) : '') +
     (n && st.some(function(x){ return PARKS[x.z] && PLACES[x.z] && PLACES[x.z].some(function(p){ return p.t==='W'; }); }) ? rrBar(st, nextI) : '');
+  // Planning: the route comes first; route order, building the day, what to expect and the day's ideas and tools
+  // sit together under Day tools, after the list of stops.
+  var planExtra = '';
   if(!park){
-    // Planning: What to expect stays in view; the other sections fold into one, so the route starts sooner.
     var tools = resSection(id, st) + foodList(id, st) + waySection(id, st) + raSection(id, st) + familyIdeas(id, st) + dropSection(id, st) + waitSection(id, st);
     var names = []; tools.replace(/<summary><span><strong>([^<]+)<\/strong>/g, function(_, t){ names.push(t.replace(/&amp;/g,'&')); return ''; });
-    h += buildSection(id, st);
-    h += outlook(id, st);
-    if(tools) h += '<details class="outlook moretoday plantools"'+((ui.planTools!=null ? ui.planTools : !!window.__PDR_TEST) ? ' open' : '')+'><summary><span><strong>Ideas &amp; tools for this day</strong>'+(names.length ? ' · '+esc(names.join(', ')) : '')+'</span></summary><div class="morebody">'+tools+'</div></details>';
-    h += aux;
+    planExtra += (typeof orderHtml==='string' ? orderHtml : '');
+    planExtra += buildSection(id, st);
+    planExtra += outlook(id, st);
+    if(tools) planExtra += '<details class="outlook moretoday plantools"'+((ui.planTools!=null ? ui.planTools : !!window.__PDR_TEST) ? ' open' : '')+'><summary><span><strong>Ideas &amp; tools for this day</strong>'+(names.length ? ' · '+esc(names.join(', ')) : '')+'</span></summary><div class="morebody">'+tools+'</div></details>';
+    planExtra += aux;
   }
   if(!n){
+    h += planExtra;
     h += '<div class="empty"><strong>Nothing planned for this day</strong><p>Pick places from the list and they are arranged into the shortest route. '+(stayNames().length && !startStay(id) && !stayAt(id,'pm') ? 'This day is outside your hotel stay, so it does not start or end there.' : 'Start and end at your resort so the trip to and from the park is part of it.')+'</p><div class="quick x-trip">'+homeButtons(st, id)+'<button class="btn btn-plain btn-small" data-act="pane" data-v="add">Add stops</button></div></div>';
   } else if(nextI<0){
     h += '<section class="next"><p class="eyebrow">Day complete</p><h2>All '+n+' stops done</h2><div class="actions"><button class="btn btn-alt x-mark" data-act="reset">Start this day over</button></div>'+complimentHtml()+'</section>';
   } else {
     var s = st[nextI], L2 = legs[nextI], tp = typeOf(s), zn = zoneName(s);
-    h += '<section class="next"><p class="eyebrow">Next stop · '+(nextI+1)+' of '+n+'</p><h2>'+esc(title(s,nextI,n))+'</h2>'+
-      '<p class="meta">'+esc(tp[0])+(zn?' · '+esc(zn):'')+(s.time?' · '+esc(fmtTime(s.time)):'')+'</p>';
+    var off0 = s.t==='H' && nextI===0 && !s.dur, wm = L2 && L2.kind==='walk' && L2.min ? L2.min : null;
+    // The ticket's stub: walking minutes, and tearing it off marks the stop done.
+    var stub = '<button class="stub x-mark" data-act="tear" data-id="'+s.id+'" aria-label="'+(off0 ? 'We\u2019re off' : 'We\u2019re here')+': mark '+esc(s.name)+' done">'+
+      (wm ? '<b>'+wm+'</b><small>min walk</small>' : L2 && L2.kind==='transfer' ? '<small>transfer</small>' : '')+
+      '<span class="say">'+(off0 ? 'We\u2019re off!' : 'We\u2019re here!')+'</span><span class="hint">tap to tear</span></button>';
+    var tips = [];
+    if(!off0 && rsOn(s)) tips.push('Rider Switch: one of you rides, then the other goes without waiting again.');
+    var vt0 = !off0 && viewTip(s); if(vt0) tips.push(vt0.tip.charAt(0).toUpperCase()+vt0.tip.slice(1)+(/[.!]$/.test(vt0.tip) ? '' : '.'));
+    if(!off0 && kidSpot(s)) tips.push('Play area in the queue: '+kidSpot(s)+(/[.!]$/.test(kidSpot(s)) ? '' : '.'));
+    h += '<section class="next">'+stub+'<p class="eyebrow">Next stop · '+(nextI+1)+' of '+n+'</p><h2>'+esc(title(s,nextI,n))+'</h2>'+
+      '<p class="meta">'+esc(tp[0])+(zn?' · '+esc(zn):'')+(s.time?' · '+esc(fmtTime(s.time)):'')+'</p>'+
+      (tips.length ? '<p class="tipline">'+esc(tips.join(' '))+'</p>' : '');
     if(s.note) h += '<p class="leg">'+(s.t==='W' ? '' : 'Where: ')+esc(s.t==='W' ? s.note.charAt(0).toUpperCase()+s.note.slice(1) : s.note)+'.</p>';
     h += nextFacts(s, id===todayId(), id, s.time ? toMin(s.time) : (clock[s.id] ? clock[s.id].at : null));
     var kNow = id===todayId() ? learnedPace(id, st) : 1;
@@ -4043,7 +4155,7 @@ function renderDay(){
     h += '<div class="actions">'+(leaving ? '' : bus2 ? link(busUrl(bus2),'btn btn-go','Walk to the '+bus2.n) : sky2 ? link(skyUrl(sky2),'btn btn-go','Walk to the Skyliner') : toLot ? link(dirUrl(parkStop(s.z),'d'),'btn btn-go','Drive to '+PARKS[s.z].name+' parking') : link(dirUrl(s, gm2),'btn btn-go',GO_MODES[gm2][2]));
     if(sky2 && prev2 && PARKS[prev2.z] && PARKS[s.z]) h += link(dirUrl(s,'w'),'btn btn-alt','Walk all the way');   // EPCOT to Hollywood Studios has a walkway
     if(toLot) h += link(dirUrl(s,'w'),'btn btn-alt','Walk there');
-    h += '<button class="btn btn-alt x-mark" data-act="done" data-id="'+s.id+'">'+(leaving?'On our way, next stop':'Arrived, next stop')+'</button></div><p class="links">';
+    h += '<button class="btn btn-alt x-mark" data-act="done" data-id="'+s.id+'">'+(leaving?'On our way, next stop':'We\u2019re here! Next stop')+'</button></div><p class="links">';
     h += link(placeUrl(s),'','Show it on the map');
     if(s.lat!=null && !s.nn) h += link(nameUrl(s),'','Pin looks off? Find it by name');
     if(skyLeg(L2)) h += skyLink(nextI>0 ? st[nextI-1] : null);
@@ -4087,9 +4199,13 @@ function renderDay(){
         h += '<li class="legrow'+(Lg.kind==='transfer'?' is-transfer':'')+'"><span>'+
           (Lg.kind==='walk' ? (Lg.via ? 'About '+Lg.min+' min by '+esc(Lg.via) : (Lg.min ? 'About '+Lg.min+' min walk' : 'Short walk')+(Lg.boat ? ', '+esc(Lg.boat) : '')) : '<strong>Transfer.</strong> '+esc(Lg.note))+'</span></li>';
       } else if(i>0) h += '<li class="legrow"><span></span></li>';
-      h += '<li class="stop'+(x.done?' is-done':'')+(i===nextI?' is-next':'')+(open ? '' : ' is-closed')+'" id="stop-'+x.id+'"><span class="num">'+(i+1)+'</span><div class="body">'+
+      var tmR = x.time ? toMin(x.time) : (clock[x.id] && x.t!=='H' ? clock[x.id].at : null), tmP = tmR!=null ? fmtMin(tmR).split(' ') : null;
+      h += '<li class="stop k-'+t2[1]+(x.done?' is-done':'')+(i===nextI?' is-next':'')+(open ? '' : ' is-closed')+'" id="stop-'+x.id+'"><span class="rail">'+
+        (tmP ? '<span class="stime'+(x.time ? ' is-set' : '')+'">'+tmP[0]+'<small>'+(x.time ? '' : '~')+tmP[1]+'</small></span>' : '')+
+        '<span class="num">'+(i+1)+'</span></span><div class="body">'+
         '<div class="stophead"><button class="sopen" data-act="sopen" data-id="'+x.id+'" aria-expanded="'+open+'"><span class="name">'+esc(title(x,i,n))+'</span>'+
-          (open ? '' : '<span class="ssum">'+esc(stopSummary(x, id, clock))+'</span>')+'</button>'+
+          (open ? '' : (function(){ var sm = stopSummary(x, id, clock).replace(/^(around )?\d{1,2}:\d\d [AP]M( · |$)/,'').replace(/(^| · )~\d+ min wait/,'').replace(/^ · /,'');   // time and wait show beside it
+            return sm ? '<span class="ssum">'+esc(sm)+'</span>' : ''; })())+'</button>'+statusChip(x, i===nextI, id, clock)+
           (open ? '<button class="icon rm x-trip'+(planEditable(id, x) ? ' x-plan' : '')+'" data-act="rm" data-id="'+x.id+'" aria-label="Remove '+esc(x.name)+'">×</button>'
                 : '<button class="sdone x-mark" data-act="toggle" data-id="'+x.id+'" aria-pressed="'+(!!x.done)+'" aria-label="'+(x.done ? 'Not done: ' : 'Done: ')+esc(x.name)+'">✓</button>')+'</div>'+
         (park && !open ? rainRow(x, st) : '')+   // in the park, storm swaps stay on the folded cards
@@ -4133,6 +4249,7 @@ function renderDay(){
         '</div></div></div></li>';
     }
     h += '</ol>';
+    if(!park && planExtra) h += '<details class="outlook daytools"'+(ui.dayTools!==false ? ' open' : '')+'><summary><span><strong>Day tools</strong> · route order, build this day, what to expect, ideas and tools</span></summary><div class="morebody">'+planExtra+'</div></details>';
     h += (park ? '' : calSection(id, st)) + rainSection(id, st);
   }
   var timed = st.filter(function(x){ return x.time; }).length;
@@ -4158,6 +4275,29 @@ function renderDay(){
   var go = el.querySelector('section.next .btn-go'), nb = document.getElementById('nbgo');
   if(nb){ if(go && go.href){ nb.href = go.href; } else nb.remove(); }
   placeNextBar();
+}
+// The top of a day: which day of the trip it is, the park, the day's news one sentence a line, then crowd, closing and walking.
+function dayBand(id, st, n, done, walkLeft){
+  var all = dayIds(), di = all.indexOf(id), pk = null;
+  st.forEach(function(s){ if(!pk && PARKS[s.z] && PARKS[s.z].gate) pk = s.z; });
+  var c = pk ? calDay(pk, id) : null, ev = pk ? nightEvent(pk, id) : null, cm = pk ? closeMin(pk, id) : null, ee = pk ? eehOn(pk, id) : null;
+  var lines = [];
+  if(ev && ev.k==='party') lines.push(hasTix(id) ? esc(ev.n)+'.' : 'Party night.');
+  else if(ev && ev.k==='afterhours') lines.push(hasTix(id) ? 'After Hours night.' : 'After Hours tonight.');
+  if(pk && c && c.open!=null && !(ev && ev.k==='party')) lines.push('Opens at '+fmtMin(c.open).replace(':00','')+'.');
+  if(cm!=null) lines.push((ev && ev.k!=='other' && !hasTix(id) ? 'Park closes at ' : 'Open until ')+fmtMin(cm).replace(':00','')+'.');
+  if(ee && dayEvening(id)) lines.push('Extended evening for resort guests.');
+  var crowd = c && c.crowd!=null ? c.crowd : null;
+  var cw = crowd==null ? '' : crowd < 25 ? 'quiet' : crowd < 50 ? 'moderate' : crowd < 75 ? 'busy' : 'packed';
+  var lightBtn = '<button class="light" data-act="light" aria-label="Day or night look: '+esc(lightLabel())+'. Tap to change">'+(lookNow()==='night' ? MOON_SVG : SUN_SVG)+esc(lightLabel())+'</button>';
+  return '<div class="dayhead dayband"><div class="dtop"><h2>'+(all.length > 1 ? 'Day '+(di+1)+' of '+all.length+' · ' : '')+esc(dayDate(id).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}))+'</h2>'+lightBtn+'</div>'+
+    (n ? '<div class="dpark">'+esc(dayParkNames(st) || 'Away from the parks')+'</div>' : '')+
+    (lines.length ? '<div class="dline">'+lines.join('\n')+'</div>' : '')+
+    '<p class="dstats">'+
+      (pk ? '<span><small>Crowd</small><span>'+(crowd==null ? '<b>–</b>' : '<b>'+crowd+'</b> · '+cw)+'</span></span>' : '<span><small>Stops</small><span><b>'+n+'</b></span></span>')+
+      '<span><small>Closes</small><span><b>'+(cm!=null ? esc(fmtMin(cm).replace(':00','')) : '–')+'</b>'+(ev && ev.k==='party' ? ' · party' : '')+'</span></span>'+
+      '<span><small>Walking left</small><span><b>'+walkLeft+'</b> min</span></span>'+
+      '<span class="vh">'+(n ? done+' of '+n+' done' : 'No stops yet')+'</span></p></div>';
 }
 function homeButtons(st, id){
   var a = startStay(id), b = stayAt(id,'pm'), h = '';
@@ -5309,6 +5449,16 @@ document.getElementById('app').addEventListener('click', function(ev){
     case 'homestart': p = id ? stayPlace(startStay(id)) : null; if(day && p){ day.stops.unshift(makeStop(p)); commit(id); } break;
     case 'homeend': p = id ? stayPlace(stayAt(id,'pm')) : null; if(day && p){ day.stops.push(makeStop(p)); commit(id); } break;
     case 'gomode': if(GO_MODES[b.dataset.v] || b.dataset.v==='s'){ ui.goFor = ui.goFor || {}; ui.goFor[b.dataset.k||''] = b.dataset.v; renderDay(); } break;
+    case 'light':
+      prefs.light = (prefs.light || 'auto')==='auto' ? 'day' : prefs.light==='day' ? 'night' : 'auto'; savePrefs(); applyLook();
+      setStatus(prefs.light==='auto' ? 'The look now follows the sun: day until sunset, night after.' : 'The '+prefs.light+' look stays on until you change it.');
+      renderDay(); break;
+    case 'tear':
+      if(!day) break;
+      (function(sid, stubEl){ var still = !!window.__PDR_TEST; try{ still = still || matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+        stubEl.classList.add('torn'); stubEl.disabled = true;
+        setTimeout(function(){ var fb = document.createElement('button'); fb.dataset.act = 'done'; fb.dataset.id = sid; fb.hidden = true; document.getElementById('app').appendChild(fb); fb.click(); fb.remove(); }, still ? 0 : 460); })(b.dataset.id, b);
+      break;
     case 'done': case 'toggle':
       if(!day) break;
       if(b.tagName==='A'){ var sid0 = b.dataset.id; setTimeout(function(){ var fb = document.createElement('button'); fb.dataset.act = 'done'; fb.dataset.id = sid0; fb.hidden = true; document.getElementById('app').appendChild(fb); fb.click(); fb.remove(); }, 0); break; }
@@ -5610,7 +5760,7 @@ document.getElementById('app').addEventListener('focusout', function(ev){
 
   } else if(t.id==='newDayDate') setTimeout(catchUp, 0);
 });
-document.getElementById('app').addEventListener('toggle', function(ev){ var t = ev.target; if(!t || !t.classList) return; if(t.classList.contains('settings')){ ui.settingsOpen = t.open; return; } if(t.classList.contains('buildx')){ ui.buildOpen = t.open; return; } if(t.classList.contains('addmore')){ ui.addMore = t.open; return; } if(t.classList.contains('fwall')){ ui.fwAll = t.open; return; } if(t.classList.contains('plantools')){ ui.planTools = t.open; return; } if(t.classList.contains('moretoday')){ ui.moreToday = t.open; return; } if(t.classList.contains('export')){ ui.expOpen = t.open; return; } if(t.classList.contains('recapday')){ (ui.recapOpen = ui.recapOpen || {})[t.dataset.day] = t.open; return; } if(t.classList.contains('dguess')){ ui.dguess = t.open; return; } if(t.classList.contains('famideas')){ (ui.famOpen = ui.famOpen || {})[t.dataset.k] = t.open; return; } if(t.classList.contains('rasec')){ (ui.raOpen = ui.raOpen || {})[t.dataset.r] = t.open; return; } if(t.classList.contains('stay')){ (ui.stayOpen = ui.stayOpen || {})[t.dataset.i] = t.open; return; } if(t.classList.contains('calx')){ ui.cal = t.open; return; } if(t.classList.contains('wayx')){ ui.way = t.open; return; } if(t.classList.contains('rainplan')){ ui.rain = t.open; return; } if(t.classList.contains('waitless')){ ui.waitOpen = t.open; if(t.open && !t.dataset.trip) setTimeout(renderDay, 0); } else if(t.classList.contains('drops')) ui.drops = t.open; else if(t.classList.contains('dropset')) ui.dropSet = t.open; else if(t.classList.contains('foodlist')) ui.food = t.open; else if(t.classList.contains('outlook')) ui.outlook = t.open; else if(t.classList.contains('seas')) ui.seasOpen[t.dataset.k] = t.open; }, true);
+document.getElementById('app').addEventListener('toggle', function(ev){ var t = ev.target; if(!t || !t.classList) return; if(t.classList.contains('daytools')){ ui.dayTools = t.open; return; } if(t.classList.contains('settings')){ ui.settingsOpen = t.open; return; } if(t.classList.contains('buildx')){ ui.buildOpen = t.open; return; } if(t.classList.contains('addmore')){ ui.addMore = t.open; return; } if(t.classList.contains('fwall')){ ui.fwAll = t.open; return; } if(t.classList.contains('plantools')){ ui.planTools = t.open; return; } if(t.classList.contains('moretoday')){ ui.moreToday = t.open; return; } if(t.classList.contains('export')){ ui.expOpen = t.open; return; } if(t.classList.contains('recapday')){ (ui.recapOpen = ui.recapOpen || {})[t.dataset.day] = t.open; return; } if(t.classList.contains('dguess')){ ui.dguess = t.open; return; } if(t.classList.contains('famideas')){ (ui.famOpen = ui.famOpen || {})[t.dataset.k] = t.open; return; } if(t.classList.contains('rasec')){ (ui.raOpen = ui.raOpen || {})[t.dataset.r] = t.open; return; } if(t.classList.contains('stay')){ (ui.stayOpen = ui.stayOpen || {})[t.dataset.i] = t.open; return; } if(t.classList.contains('calx')){ ui.cal = t.open; return; } if(t.classList.contains('wayx')){ ui.way = t.open; return; } if(t.classList.contains('rainplan')){ ui.rain = t.open; return; } if(t.classList.contains('waitless')){ ui.waitOpen = t.open; if(t.open && !t.dataset.trip) setTimeout(renderDay, 0); } else if(t.classList.contains('drops')) ui.drops = t.open; else if(t.classList.contains('dropset')) ui.dropSet = t.open; else if(t.classList.contains('foodlist')) ui.food = t.open; else if(t.classList.contains('outlook')) ui.outlook = t.open; else if(t.classList.contains('seas')) ui.seasOpen[t.dataset.k] = t.open; }, true);
 setInterval(function(){
   var id = curDayId(); if(!id || id!==todayId() || document.hidden) return;
   var d = dropNow(id, displayed(id)), sig = d ? d.g.key+'|'+d.left : '';
@@ -5628,7 +5778,7 @@ function applyPane(){
   document.getElementById('tabSet').setAttribute('aria-selected', v==='set');
 }
 
-loadLocal(); loadMine(); if(!PLACES[prefs.zone] && prefs.zone!=='FV' && prefs.zone!=='CH' && prefs.zone!=='RA') prefs.zone = 'MK';
+loadLocal(); lastLook = lookNow(); applyLook(); loadMine(); if(!PLACES[prefs.zone] && prefs.zone!=='FV' && prefs.zone!=='CH' && prefs.zone!=='RA') prefs.zone = 'MK';
 S.scope = (!S.wasWriter && (prefs.scope==='own' || Object.keys(own.days).length)) ? 'own' : 'shared'; activate();
 /* ---------- web app copy (WEB_APP = 1 only where the build makes the stand-alone web version) ----------
    The web copy runs on its own address, so it can use this phone's location and read wait times straight from
